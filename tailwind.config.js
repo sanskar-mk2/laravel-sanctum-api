@@ -1,17 +1,14 @@
-const defaultTheme = require('tailwindcss/defaultTheme');
+import defaultTheme from 'tailwindcss/defaultTheme';
+import forms from '@tailwindcss/forms';
+import typography from '@tailwindcss/typography';
 
-module.exports = {
+export default {
     theme: {
         extend: {
             fontFamily: {
                 sans: ['Inter var', ...defaultTheme.fontFamily.sans],
             },
         },
-    },
-    variants: {
-        extend: {
-            backgroundColor: ['active'],
-        }
     },
     content: [
         './app/**/*.php',
@@ -25,7 +22,7 @@ module.exports = {
         './resources/**/*.twig',
     ],
     plugins: [
-        require('@tailwindcss/forms'),
-        require('@tailwindcss/typography'),
+        forms,
+        typography,
     ],
 };
